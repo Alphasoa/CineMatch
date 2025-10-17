@@ -1,0 +1,15 @@
+services:
+  mongodb:
+    # Utilise la version 7 de MongoDB
+    image: mongo:7 
+    container_name: cinematch_mongo
+    restart: always
+    ports:
+      # Mappe le port interne de Mongo au port 27017 de votre machine
+      - 27017:27017
+    volumes:
+      # Volume pour la persistance des données
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
